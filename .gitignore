@@ -1,0 +1,6 @@
+# Simple-umbrella layout: each course is its own independent repo, tracked
+# separately. The umbrella tracks only the shared files (README, CLAUDE.md,
+# resources.md), so it ignores the course folders.
+ben-geometry/
+isa-math-play/
+bmc-ben/
