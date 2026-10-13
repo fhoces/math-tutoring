@@ -9,15 +9,17 @@ math-tutoring/       (umbrella git repo: holds only README, CLAUDE.md, resources
   ben-geometry/      (own git repo) geometry for Ben (11, has done Berkeley Math Circle)
   isa-math-play/     (own git repo) playful math for Isa (8)
   bmc-ben/           (own git repo, PRIVATE) best-of Berkeley Math Circle, non-geometry gems
+  3d-projects/       (own git repo, PRIVATE) print / laser files, one folder per project
   resources.md       shared, vetted outside-materials list
 ```
 
 **Simple-umbrella layout.** `math-tutoring` is itself a git repo, but it tracks
 ONLY the shared files (`README.md`, `CLAUDE.md`, `resources.md`, `.gitignore`).
-Its `.gitignore` lists the three course folders so the umbrella never tracks
-them. Each course is its **own** independent git repo under `fhoces`:
+Its `.gitignore` lists the three course folders and `3d-projects/` so the
+umbrella never tracks them. Each course is its **own** independent git repo under `fhoces`:
 `ben-geometry` and `isa-math-play` are **public**; `bmc-ben` is **private**
 because it holds Ben's actual (copyrighted) BMC handout PDFs as source material.
+`3d-projects` is also **private** (the user's choice when it was created, 2026-10-12).
 The umbrella is a public repo; its README links out to the three course repos. To change a course, commit inside that course's
 repo, not the umbrella; the umbrella does not pin course versions.
 
@@ -34,16 +36,7 @@ repo, not the umbrella; the umbrella does not pin course versions.
 - There is **no fixed example domain** here (the courses/ ride-sharing rule does
   NOT apply). Use whatever makes the math vivid.
 
-## Course directory structure (per repo)
-
-- `README.md` -- why this course exists, how to use it, a modules table.
-- `learning-plan.md` -- module-by-module breakdown: title, the hook, what gets
-  built/proved, and the competition gem. The authoritative scope spec.
-- `index.html` -- hand-written nav hub: links each `module-XX/slides.html` and
-  its `worksheet.pdf`, with a status cell. Bootstrap-free, inline CSS,
-  ~760px max-width, system fonts. GitHub link at the bottom.
-- `module-XX/` directories, zero-padded.
-- `.gitignore` -- ignore LaTeX build cruft (`*.aux *.log *.out *.synctex.gz`).
+Each course's `learning-plan.md` is the authoritative scope spec.
 
 ## Module structure: the concept -> show -> do trio
 
@@ -79,32 +72,6 @@ LaTeX worksheets compile with **xelatex** (`/Library/TeX/texbin/xelatex`), run
 twice for refs. To spot-check a rendered page visually, rasterize with
 Ghostscript (`gs -sDEVICE=png16m -r150 ...`) and Read the PNG; `pdftotext` is
 unreliable here.
-
-## xaringan slide invariants
-
-Every `slides.Rmd` opens with:
-
-```yaml
----
-title: "Module N: ..."
-subtitle: "..."
-output:
-  xaringan::moon_reader:
-    css: [default, default-fonts]
-    nature:
-      highlightStyle: github
-      highlightLines: true
-      countIncrementalSlides: false
-      ratio: "16:9"
----
-```
-
-CSS chunk near the top:
-
-```css
-.remark-code, .remark-inline-code { font-size: 80%; }
-.remark-slide-content { padding: 1em 2em; }
-```
 
 ## House rules
 
