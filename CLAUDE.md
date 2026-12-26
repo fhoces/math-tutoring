@@ -9,17 +9,14 @@ math-tutoring/       (umbrella git repo: holds only README, CLAUDE.md, resources
   ben-geometry/      (own git repo) geometry for Ben (11, has done Berkeley Math Circle)
   isa-math-play/     (own git repo) playful math for Isa (8)
   bmc-ben/           (own git repo, PRIVATE) best-of Berkeley Math Circle, non-geometry gems
-  3d-projects/       (own git repo, PRIVATE) print / laser files, one folder per project
   resources.md       shared, vetted outside-materials list
 ```
 
 **Simple-umbrella layout.** `math-tutoring` is itself a git repo, but it tracks
 ONLY the shared files (`README.md`, `CLAUDE.md`, `resources.md`, `.gitignore`).
-Its `.gitignore` lists the three course folders and `3d-projects/` so the
-umbrella never tracks them. Each course is its **own** independent git repo under `fhoces`:
+Its `.gitignore` lists the three course folders so the umbrella never tracks them. Each course is its **own** independent git repo under `fhoces`:
 `ben-geometry` and `isa-math-play` are **public**; `bmc-ben` is **private**
 because it holds Ben's actual (copyrighted) BMC handout PDFs as source material.
-`3d-projects` is also **private** (the user's choice when it was created, 2026-10-12).
 The umbrella is a public repo; its README links out to the three course repos. To change a course, commit inside that course's
 repo, not the umbrella; the umbrella does not pin course versions.
 
